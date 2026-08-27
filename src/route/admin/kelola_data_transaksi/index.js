@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from "react";          
 import { useNavigate } from 'react-router-dom';    
-import { addCSSInHead } from "https://cdn.jsdelivr.net/gh/jscroot/lib@0.1.6/element.js";
-import Swal from 'https://cdn.jsdelivr.net/npm/sweetalert2@11/src/sweetalert2.js';
+import Swal from "sweetalert2";
+import { apiUrl } from "../../../api";
 import Sidebar from '../../../components/Sidebar';
-
-await addCSSInHead("https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.css");
 
 const KelolaDataTransaksi = () => {    
   const navigate = useNavigate();          
@@ -22,7 +20,7 @@ const KelolaDataTransaksi = () => {
       
   const fetchTransactions = async () => {          
     try {          
-      const response = await fetch('http://localhost:5000/transaksi');          
+      const response = await fetch(apiUrl('/transaksi'));
       const data = await response.json();          
       if (response.ok) {          
         setTransactions(data.data.filter(transaction => transaction.status === 'Pending'));          
@@ -60,7 +58,7 @@ const KelolaDataTransaksi = () => {
     if (!confirmChange.isConfirmed) return;          
       
     try {          
-      const response = await fetch(`http://localhost:5000/transaksi/${id}`, {          
+      const response = await fetch(apiUrl(`/transaksi/${id}`), {
         method: 'PUT',          
         headers: {          
           'Content-Type': 'application/json',          

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { apiUrl } from "../../api";
 
 const Harga = () => {
   const navigate = useNavigate();
@@ -8,7 +9,7 @@ const Harga = () => {
   // Fungsi untuk mengambil data layanan dari server
   const fetchLayanan = async () => {
     try {
-      const response = await fetch('http://localhost:5000/layanan');
+      const response = await fetch(apiUrl('/layanan'));
       const data = await response.json();
       if (response.ok) {
         setLayananList(data.data); // Pastikan data.data sesuai dengan struktur respons

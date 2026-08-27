@@ -1,15 +1,6 @@
 import React, { useState } from "react";
-import Swal from 'https://cdn.jsdelivr.net/npm/sweetalert2@11/src/sweetalert2.js';
-
-// Add CSS for SweetAlert
-const addCSSInHead = (url) => {
-  const link = document.createElement("link");
-  link.rel = "stylesheet";
-  link.href = url;
-  document.head.appendChild(link);
-};
-
-addCSSInHead("https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.css");
+import Swal from "sweetalert2";
+import { apiUrl } from "../../api";
 
 function Login() {
   const [username, setUsername] = useState("");
@@ -21,7 +12,7 @@ function Login() {
     setError(""); // Reset error message
 
     try {
-      const response = await fetch("http://localhost:5000/login", { // Pastikan URL sesuai
+      const response = await fetch(apiUrl("/login"), {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",

@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from "react";        
 import { useNavigate } from 'react-router-dom';        
-import {addCSSInHead} from "https://cdn.jsdelivr.net/gh/jscroot/lib@0.1.6/element.js";
-import Swal from 'https://cdn.jsdelivr.net/npm/sweetalert2@11/src/sweetalert2.js';
+import Swal from "sweetalert2";
+import { apiUrl } from "../../../api";
 import Sidebar from '../../../components/Sidebar';
-
-await addCSSInHead("https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.css");
   
 const Admin = () => {        
   const navigate = useNavigate();        
@@ -29,7 +27,7 @@ const Admin = () => {
   
   const fetchLayanan = async () => {      
     try {      
-      const response = await fetch('http://localhost:5000/layanan'); 
+      const response = await fetch(apiUrl('/layanan'));
       const data = await response.json();      
       if (response.ok) {      
         setLayananList(data.data); 
@@ -69,7 +67,7 @@ const Admin = () => {
     }  
   
     try {          
-      const response = await fetch('http://localhost:5000/add_pelanggan_dan_layanan', {          
+      const response = await fetch(apiUrl('/add_pelanggan_dan_layanan'), {
         method: 'POST',          
         headers: {          
           'Content-Type': 'application/json'          
